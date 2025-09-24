@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank App</title>
+  <style>
+    body {
+    }
+
+    .text1 {
+      color: #71ffb0;
+      text-decoration: underline overline;
+      text-align: center;
+    }
+
+    .text2 {
+      color: plum;
+      text-decoration: underline;
+    }
+
+    .text3 {
+      color: blueviolet;
+      text-decoration: line-through;
+    }
+
+    .text4 {
+      color: navy;
+      text-decoration: underline overline;
+    }
+
+    .p1 {
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    .p2 {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .button {
+      background-color: blue;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background-color: darkblue;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="text1">Bank App</h1>
+
+  <label class="text2">
+    Enter Transaction Amount
+    <input type="number" placeholder="e.g. 500">
+  </label>
+
+  <br><br>
+
+  <label class="text3">Select Transaction Type</label>
+  <div>
+    <button class="button">Credit</button>
+    <button class="button">Debit</button>
+  </div>
+
+  <br>
+
+  <label class="text4">Purpose / Source</label>
+  <input type="text" placeholder="e.g. Salary, Grocery, Rent">
+
+  <p class="p2">Your Account Balance is: R 0</p>
+</body>
+</html>
