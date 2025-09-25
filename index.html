@@ -6,6 +6,8 @@
   <title>Bank App</title>
   <style>
     body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
     }
 
     .text1 {
@@ -35,6 +37,7 @@
 
     .p2 {
       font-family: Arial, Helvetica, sans-serif;
+      font-weight: bold;
     }
 
     .button {
@@ -44,6 +47,7 @@
       border: none;
       border-radius: 4px;
       cursor: pointer;
+      margin-right: 8px;
     }
 
     .button:hover {
@@ -56,15 +60,15 @@
 
   <label class="text2">
     Enter Transaction Amount
-    <input type="number" placeholder="e.g. 500">
+    <input type="number" id="entered_amount_el" placeholder="e.g. 500">
   </label>
 
   <br><br>
 
   <label class="text3">Select Transaction Type</label>
   <div>
-    <button class="button">Credit</button>
-    <button class="button">Debit</button>
+    <button class="button" id="credit_btn">Credit</button>
+    <button class="button" id="debit_btn">Debit</button>
   </div>
 
   <br>
@@ -72,6 +76,34 @@
   <label class="text4">Purpose / Source</label>
   <input type="text" placeholder="e.g. Salary, Grocery, Rent">
 
-  <p class="p2">Your Account Balance is: R 0</p>
+  <p class="p2">Your Account Balance is: R <span id="current_balance_el">0</span></p>
+
+  <script>
+    const current_balance_el = document.getElementById("current_balance_el");
+    const entered_amount_el = document.getElementById("entered_amount_el");
+    const credit_btn = document.getElementById("credit_btn");
+    const debit_btn = document.getElementById("debit_btn");
+
+    // Credit Button
+    credit_btn.addEventListener("click", function() {
+      let account_balance = parseInt(current_balance_el.innerText) + parseInt(entered_amount_el.value || 0);
+      current_balance_el.innerText = account_balance;
+      entered_amount_el.value = ""; // clear input
+    });
+
+    // Debit Button
+    debit_btn.addEventListener("click", function() {
+      let account_balance = parseInt(current_balance_el.innerText) - parseInt(entered_amount_el.value || 0);
+
+      // Optional: prevent negative balance
+      if (account_balance < 0) {
+        alert("Insufficient funds!");
+        return;
+      }
+
+      current_balance_el.innerText = account_balance;
+      entered_amount_el.value = ""; // clear input
+    });
+  </script>
 </body>
 </html>
